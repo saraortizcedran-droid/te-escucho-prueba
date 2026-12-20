@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TE ESCUCHO · Maqueta v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e8; --card:#fffdf9; --ink:#1f3d36; --muted:#5a6f66;
+  --green:#2f6b5a; --green-d:#24564a; --sage:#e6efe7; --sage-b:#cfe0d3;
+  --peach:#f6d5c0; --peach-l:#fbeadf; --terra:#c46a48;
+  --help:#a5383a; --help-d:#862c2f;
+  font-family:"Atkinson Hyperlegible","Segoe UI",sans-serif;color:var(--ink);font-size:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);
+  background-image:radial-gradient(circle at 10% 0%,#fbe3d3 0,transparent 40%),radial-gradient(circle at 100% 100%,#e2eee4 0,transparent 45%);
+  background-attachment:fixed;min-height:100vh}
+header,main{max-width:46rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.brand svg{width:38px;height:38px}
+a,button{font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #2c6e9b;outline-offset:4px}
+.panel{background:var(--card);border:1px solid #eadfd2;border-radius:1.6rem;padding:clamp(1.3rem,5vw,2.6rem);margin:1rem 0;
+  box-shadow:0 14px 40px #6b4a3012;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:.3em 0 .4em}
+h1 em{font-style:normal;color:var(--terra)}
+h2{font-size:1.1rem;margin:0}
+p{line-height:1.6}
+small,.muted{color:var(--muted)}
+.hello{color:var(--terra);font-weight:700;margin:0}
+.hero{display:grid;place-items:center;margin:-.5rem 0 .5rem}
+.hero svg{width:min(100%,300px);height:auto}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem;margin-top:1.4rem}
+.action{display:flex;align-items:center;gap:.8rem;text-align:left;padding:.9rem 1rem;min-height:56px;border-radius:1.1rem;
+  background:var(--sage);border:1px solid var(--sage-b);color:var(--ink);text-decoration:none;cursor:pointer;font-weight:700;
+  transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.action:hover{transform:translateY(-2px);box-shadow:0 6px 16px #1f3d3614}
+.action:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.action .ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card)}
+.action .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.action span.txt{display:flex;flex-direction:column;line-height:1.25}
+.action span.txt small{font-weight:400;color:inherit;opacity:.8;font-size:.82rem;margin-top:.15rem}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.primary:hover{background:var(--green-d)}
+.primary .ico{background:#ffffff26}
+.warm{background:var(--peach-l);border-color:var(--peach)}
+.help{background:var(--help);color:#fff;border-color:var(--help)}
+.help:hover{background:var(--help-d)}
+.help .ico{background:#ffffff26}
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1rem;border-radius:999px;min-height:44px}
+.pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cta{justify-content:center;font-size:1.05rem;margin-top:1.2rem}
+.note{padding:.9rem 1.1rem;border-radius:1rem;background:var(--sage);margin-top:1rem;border-left:4px solid var(--green)}
+.note.warmnote{background:var(--peach-l);border-left-color:var(--terra)}
+.note p:last-child{margin-bottom:0}
+.back{color:var(--green);display:inline-block;padding:.5rem 0;text-decoration:none;font-weight:700}
+.tag{display:inline-block;background:var(--peach-l);color:var(--terra);font-weight:700;font-size:.8rem;padding:.25rem .7rem;border-radius:999px;letter-spacing:.03em}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-family:Fraunces,serif;font-size:1.4rem;color:var(--terra);flex:none}
+.person{display:flex;gap:1rem;align-items:center}
+#mensajes p{margin:.45rem 0;padding:.6rem .9rem;border-radius:1rem;max-width:85%;background:var(--card)}
+#mensajes p.me{margin-left:auto;background:var(--green);color:#fff}
+footer{padding-bottom:1.5rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#inicio" aria-label="TE ESCUCHO, ir al inicio">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H22l-9 7v-7H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#2f6b5a"/><path d="M24 30s-8-4.6-8-10a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2c0 5.4-8 10-8 10z" fill="#f6d5c0"/></svg>
+TE ESCUCHO</a>
+<a class="action help pill" href="#ayuda"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Necesito ayuda ahora</a>
+</header>
+<main>
+
+<section class="panel" id="bienvenida">
+<span class="tag">Maqueta de prueba · v2</span>
+<div class="hero" aria-hidden="true">
+<svg viewBox="0 0 300 170">
+  <ellipse cx="150" cy="150" rx="130" ry="14" fill="#efe3d4"/>
+  <rect x="40" y="18" width="110" height="96" rx="10" fill="#e6efe7"/>
+  <rect x="40" y="18" width="110" height="96" rx="10" fill="none" stroke="#cfe0d3" stroke-width="4"/>
+  <line x1="95" y1="18" x2="95" y2="114" stroke="#cfe0d3" stroke-width="4"/>
+  <line x1="40" y1="66" x2="150" y2="66" stroke="#cfe0d3" stroke-width="4"/>
+  <circle cx="122" cy="42" r="12" fill="#f6d5c0"/>
+  <path d="M92 108c0-4 3-6 6-6h40c3 0 6 2 6 6v20c0 12-10 20-26 20s-26-8-26-20z" fill="#2f6b5a"/>
+  <path d="M144 112h6a10 10 0 0 1 0 20h-7" fill="none" stroke="#2f6b5a" stroke-width="6"/>
+  <path d="M164 108c0-4 3-6 6-6h40c3 0 6 2 6 6v20c0 12-10 20-26 20s-26-8-26-20z" fill="#c46a48"/>
+  <path d="M216 112h6a10 10 0 0 1 0 20h-7" fill="none" stroke="#c46a48" stroke-width="6"/>
+  <path d="M112 92c-4-6 4-10 0-16M124 92c-4-6 4-10 0-16" fill="none" stroke="#b9c9bd" stroke-width="3" stroke-linecap="round"/>
+  <path d="M184 92c-4-6 4-10 0-16M196 92c-4-6 4-10 0-16" fill="none" stroke="#e9b9a0" stroke-width="3" stroke-linecap="round"/>
+  <path d="M232 40s-9-5-9-11a5 5 0 0 1 9-2.6 5 5 0 0 1 9 2.6c0 6-9 11-9 11z" fill="#c46a48" opacity=".8"/>
+  <path d="M256 66s-6-3.4-6-7.4a3.3 3.3 0 0 1 6-1.7 3.3 3.3 0 0 1 6 1.7c0 4-6 7.4-6 7.4z" fill="#2f6b5a" opacity=".55"/>
+</svg>
+</div>
+<h1>Te damos la bienvenida a <em>TE ESCUCHO</em></h1>
+<p>Un espacio para encontrar compañía, orientación y saber dónde pedir ayuda cuando tú o alguien cercano lo necesita.</p>
+<p class="muted">Prueba pensada para personas adultas en España. Las conversaciones son simuladas.</p>
+<a class="action primary cta pill" href="#inicio">Empezar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+<section class="panel" id="inicio" hidden>
+<p class="hello" id="saludo">Hola</p>
+<h1 tabindex="-1">¿Qué necesitas hoy?</h1>
+<div class="actions">
+<a class="action primary" href="#hablar"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="txt">Necesito hablar<small>Escribe cómo te sientes</small></span></a>
+<a class="action" href="#personas"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.3-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8-.3 5 1.5 5.5 4.4"/></svg></span><span class="txt">Hablar con alguien<small>Conecta con otra persona</small></span></a>
+<a class="action warm" href="#cuidados"><span class="ico"><svg viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.8-2.8l-4.2 3.9"/><path d="m2 15 6 6"/></svg></span><span class="txt">Cuido a alguien<small>Apoyo para cuidadores</small></span></a>
+<a class="action warm" href="#recursos"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="txt">Busco recursos<small>Servicios y orientación</small></span></a>
+<a class="action help" href="#ayuda"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="txt">Necesito ayuda ahora<small>Teléfonos de emergencia</small></span></a>
+</div>
+</section>
+
+<section class="panel" id="hablar" hidden>
+<a class="back" href="#inicio">← Volver al inicio</a>
+<h1 tabindex="-1">Te escucho</h1>
+<p>Elige una frase para ver un ejemplo de cómo podría empezar la conversación.</p>
+<div class="actions">
+<button class="action" type="button" data-example="soledad"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="txt">Hoy me siento solo/a</span></button>
+<button class="action warm" type="button" data-example="cuido"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="txt">Me pesa cuidar de alguien</span></button>
+</div>
+<div id="respuesta" aria-live="polite"></div>
+</section>
+
+<section class="panel" id="cuidados" hidden>
+<a class="back" href="#inicio">← Volver al inicio</a>
+<h1 tabindex="-1">Cuidados y acompañamiento</h1>
+<p>Encuentra un punto de partida si estás cuidando a alguien y tienes dudas sobre los próximos pasos.</p>
+<div class="actions"><a class="action primary" href="#paliativos"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M19.1 19.1l-4.2-4.2M2 12h6M22 12h-6"/></svg></span><span class="txt">Cuidados paliativos</span></a><a class="action warm" href="#recursos"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span class="txt">Recursos para cuidadores</span></a></div>
+</section>
+
+<section class="panel" id="paliativos" hidden>
+<a class="back" href="#cuidados">← Volver a cuidados</a>
+<h1 tabindex="-1">Cuidados paliativos</h1>
+<p>Si acabáis de tener una primera conversación sobre cuidados paliativos, podéis llevar estas preguntas al equipo que atiende a vuestro familiar.</p>
+<div class="note warmnote">
+<h2>Preguntas para el equipo que atiende a tu familiar</h2>
+<ul>
+<li>¿Quién será nuestra persona de contacto?</li>
+<li>¿A quién podemos llamar si nos surge una duda fuera del horario habitual?</li>
+<li>¿Qué apoyo hay para las personas que cuidamos en casa?</li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="recursos" hidden>
+<a class="back" href="#inicio">← Volver al inicio</a>
+<h1 tabindex="-1">Encuentra orientación</h1>
+<div class="note"><h2>Si te sientes solo/a</h2><p>Puedes preguntar a tu ayuntamiento por actividades de barrio o programas de acompañamiento.</p></div>
+<div class="note warmnote"><h2>Si cuidas a alguien</h2><p>Puedes preguntar en tu centro de salud por el servicio de trabajo social y los apoyos para cuidadores.</p></div>
+<div class="actions"><a class="action" href="#paliativos"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="txt">Preguntas para el equipo de paliativos</span></a></div>
+</section>
+
+<section class="panel" id="ayuda" hidden>
+<a class="back" href="#inicio">← Volver al inicio</a>
+<h1 tabindex="-1">Necesito ayuda ahora</h1>
+<p>Esta pantalla muestra dónde irían los accesos a los servicios oficiales. Durante la prueba, los botones de llamada están desactivados.</p>
+<div class="note warmnote"><h2>Emergencias</h2><p>Para situaciones de peligro inmediato.</p></div>
+<div class="note"><h2>Apoyo en una crisis</h2><p>Para pedir orientación y hablar con un servicio especializado.</p></div>
+</section>
+
+<section class="panel" id="personas" hidden>
+<a class="back" href="#inicio">← Volver al inicio</a>
+<h1 tabindex="-1">Hablar con alguien</h1>
+<p>Elige un tema para probar cómo encontrarías a otra persona dentro de TE ESCUCHO.</p>
+<div class="actions">
+<a class="action primary" href="#coincidencia"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="txt">Me siento solo/a</span></a>
+<a class="action warm" href="#sin-personas"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="txt">Cuido a un familiar</span></a>
+</div>
+<p><small>En esta prueba, el primer tema simula una coincidencia y el segundo simula que no hay nadie disponible.</small></p>
+</section>
+
+<section class="panel" id="coincidencia" hidden>
+<a class="back" href="#personas">← Cambiar de tema</a>
+<h1 tabindex="-1">Hay alguien disponible</h1>
+<div class="note person"><div class="avatar" aria-hidden="true">L</div><div><h2>Luna</h2><p class="muted" style="margin:.2rem 0 0">Apodo ficticio · Me siento solo/a</p></div></div>
+<p>El chat se abre cuando ambas personas aceptan.</p>
+<div class="actions">
+<button type="button" class="action primary" id="aceptar"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="txt">Aceptar conversación</span></button>
+<a class="action" href="#sin-personas"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="txt">Pasar</span></a>
+</div>
+</section>
+
+<section class="panel" id="sin-personas" hidden>
+<a class="back" href="#personas">← Volver a los temas</a>
+<h1 tabindex="-1">No hay nadie disponible ahora</h1>
+<p>Puedes volver a intentarlo más tarde o consultar los recursos de TE ESCUCHO mientras tanto.</p>
+<a class="action primary cta pill" href="#recursos">Ver recursos</a>
+</section>
+
+<section class="panel" id="chat-personas" hidden>
+<div class="person"><div class="avatar" aria-hidden="true">L</div><div><h1 tabindex="-1" style="font-size:clamp(1.6rem,5vw,2.2rem);margin:0">Conversación con Luna</h1><p class="muted" style="margin:.2rem 0 0">Ambas personas habéis aceptado · simulación</p></div></div>
+<div class="note" id="mensajes" role="log" aria-label="Mensajes de prueba"></div>
+<div class="actions">
+<button type="button" class="action primary" id="enviar-ejemplo"><span class="ico"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span><span class="txt">Enviar «Hola, Luna»</span></button>
+<a class="action" href="#personas"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span><span class="txt">Salir del chat</span></a>
+<button type="button" class="action warm" id="bloquear"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span><span class="txt">Bloquear a Luna</span></button>
+<button type="button" class="action warm" id="avisar"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 5 2 5H5"/></svg></span><span class="txt">Avisar al equipo</span></button>
+</div>
+<p id="estado-chat" role="status"></p>
+</section>
+
+<footer><small>TE ESCUCHO · Prototipo navegable · v2 (muestra de diseño)</small></footer>
+</main>
+<script>
+const screens = [...document.querySelectorAll('main > section')];
+const response = document.getElementById('respuesta');
+const examples = {
+  soledad: 'Gracias por contarlo. A veces los días se hacen largos cuando falta alguien con quien hablar. ¿Hay algún momento del día en el que lo notes más?',
+  cuido: 'Cuidar de alguien ocupa mucho espacio en el día. ¿Qué parte de estos días te está costando más?'
+};
+const messages = document.getElementById('mensajes');
+const chatStatus = document.getElementById('estado-chat');
+const sendExample = document.getElementById('enviar-ejemplo');
+let matched = false;
+
+const h = new Date().getHours();
+document.getElementById('saludo').textContent = h < 6 ? 'Buenas noches' : h < 14 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+
+function addMessage(message, mine) {
+  const line = document.createElement('p');
+  line.textContent = message;
+  if (mine) line.className = 'me';
+  messages.append(line);
+}
+document.getElementById('aceptar').addEventListener('click', () => { matched = true; location.hash = 'chat-personas'; });
+sendExample.addEventListener('click', () => {
+  addMessage('Hola, Luna', true);
+  setTimeout(() => addMessage('Hola. Gracias por saludar. ¿Cómo va tu día?'), 700);
+  sendExample.disabled = true;
+});
+document.getElementById('bloquear').addEventListener('click', () => {
+  sendExample.disabled = true;
+  chatStatus.textContent = 'Has bloqueado a Luna en esta simulación. Puedes salir del chat.';
+});
+document.getElementById('avisar').addEventListener('click', () => {
+  chatStatus.textContent = 'Aviso simulado. En esta prueba no se envía ningún mensaje al equipo.';
+});
+function showScreen() {
+  let requested = location.hash.slice(1);
+  if (requested === 'chat-personas' && !matched) { location.replace('#personas'); requested = 'personas'; }
+  if (requested === 'chat-personas') {
+    messages.replaceChildren();
+    addMessage('Hola, me alegra encontrarte por aquí.');
+    chatStatus.textContent = '';
+    sendExample.disabled = false;
+  } else { matched = false; }
+  const active = screens.find(s => s.id === requested) || screens[0];
+  screens.forEach(s => { s.hidden = s !== active; });
+  active.style.animation = 'none'; void active.offsetWidth; active.style.animation = '';
+  response.replaceChildren(); response.className = '';
+  if (requested) { window.scrollTo(0, 0); const t = active.querySelector('h1'); if (t) t.focus({preventScroll:true}); }
+}
+document.querySelectorAll('button[data-example]').forEach(button => {
+  button.addEventListener('click', () => {
+    const label = document.createElement('strong');
+    label.textContent = 'Respuesta de ejemplo';
+    const message = document.createElement('p');
+    message.textContent = examples[button.dataset.example];
+    response.className = 'note';
+    response.replaceChildren(label, message);
+  });
+});
+window.addEventListener('hashchange', showScreen);
+showScreen();
+</script>
+</body>
+</html>
